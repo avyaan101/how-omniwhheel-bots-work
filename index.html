@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniDrive — Laboratory 01</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">OD</span><span>OMNIDRIVE <small>MECHANICS LABORATORY</small></span></a>
+    <div class="top-meta"><span class="live-dot"></span> EXPERIMENT 001 <span class="top-divider">/</span> MOTION STUDY</div>
+    <a class="index-link" href="#field-notes">FIELD NOTES ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span>RESEARCH FILE 01.04</span><span>EST. 1974 · REVISITED</span></div>
+      <h1>Moving without<br><em>turning.</em></h1>
+      <div class="intro-bottom">
+        <p class="dek">A small investigation into the mechanics of omnidirectional wheels. Four motors, one chassis, and more directions than you'd expect.</p>
+        <div class="stamp">MOTION<br>IS A<br>CHOICE<span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="lab">
+      <div class="section-head">
+        <div><span class="section-no">01 — THE TEST RIG</span><h2>Put it in motion.</h2></div>
+        <p class="section-note">Use the keys or the controls.<br>Watch the vectors change.</p>
+      </div>
+
+      <div class="instrument">
+        <div class="instrument-bar">
+          <span><i class="lamp"></i> LIVE SIMULATION</span>
+          <span class="mono">FIELD A / TOP VIEW</span>
+          <span class="mono" id="status">SYSTEM READY</span>
+        </div>
+        <div class="sim-layout">
+          <div class="canvas-wrap">
+            <canvas id="field" width="800" height="560" aria-label="Top-down robot simulation"></canvas>
+            <div class="canvas-caption"><span>FIG. 01</span><span>OMNIDIRECTIONAL DRIVE PLATFORM</span><span>NOT TO SCALE</span></div>
+          </div>
+          <aside class="controls">
+            <div class="control-title"><span>CONTROL DESK</span><span class="tiny-tag">MANUAL</span></div>
+            <div class="direction-pad">
+              <button data-key="w" class="dir up" aria-label="Forward">↑</button>
+              <button data-key="a" class="dir left" aria-label="Left">←</button>
+              <button data-key="s" class="dir down" aria-label="Backward">↓</button>
+              <button data-key="d" class="dir right" aria-label="Right">→</button>
+              <button data-key="q" class="dir rotate-left" aria-label="Rotate left">↶</button>
+              <button data-key="e" class="dir rotate-right" aria-label="Rotate right">↷</button>
+            </div>
+            <p class="hint">W A S D to translate · Q / E to rotate</p>
+            <div class="rule"></div>
+            <div class="readout"><span>DRIVE SPEED</span><strong id="speedValue">60<span>%</span></strong></div>
+            <input id="speed" type="range" min="10" max="100" value="60">
+            <div class="range-labels"><span>CRAWL</span><span>FULL POWER</span></div>
+            <div class="rule"></div>
+            <div class="readout"><span>VECTOR DISPLAY</span><strong class="toggle-word" id="vectorLabel">ON</strong></div>
+            <label class="switch"><input id="vectors" type="checkbox" checked><span class="switch-ui"></span><span>Show movement vectors</span></label>
+            <button id="reset" class="reset">↺ &nbsp; RETURN TO ORIGIN</button>
+          </aside>
+        </div>
+        <div class="instrument-foot"><span>POWER: <b id="powerReadout">60%</b></span><span>POSITION: <b id="positionReadout">X 0.0 / Y 0.0</b></span><span>DRIVE: <b>4 × OMNI</b></span></div>
+      </div>
+    </section>
+
+    <section class="explain" id="field-notes">
+      <div class="section-head">
+        <div><span class="section-no">02 — FIELD NOTES</span><h2>How does it actually work?</h2></div>
+        <p class="section-note">The mechanism behind<br>omnidirectional motion.</p>
+      </div>
+
+      <div class="notes-grid">
+        <div class="wheel-drawing">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Technical illustration of an omniwheel">
+            <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b7ad99"/></pattern></defs>
+            <rect width="420" height="300" fill="url(#dots)" opacity=".55"/>
+            <g transform="translate(210 145)">
+              <circle r="92" fill="#e5ddcc" stroke="#36382f" stroke-width="3"/>
+              <circle r="70" fill="none" stroke="#a65b39" stroke-width="2" stroke-dasharray="5 5"/>
+              <circle r="24" fill="#a65b39" stroke="#36382f" stroke-width="3"/>
+              <circle r="8" fill="#f3eddf" stroke="#36382f" stroke-width="2"/>
+              <g fill="#c18a61" stroke="#36382f" stroke-width="1.4">
+                <rect x="-12" y="-88" width="24" height="36" rx="10"/>
+                <rect x="-12" y="-88" width="24" height="36" rx="10" transform="rotate(30)"/>
+                <rect x="-12" y="-88" width="24" height="36" rx="10" transform="rotate(60)"/>
+                <rect x="-12" y="-88" width="24" height="36" rx="10" transform="rotate(90)"/>
+                <rect x="-12" y="-88" width="24" height="36" rx="10" transform="rotate(120)"/>
+                <rect x="-12" y="-88" width="24" height="36" rx="10" transform="rotate(150)"/>
+              </g>
+              <path d="M0 -125 L0 -103 M-6 -112 L0 -103 L6 -112" fill="none" stroke="#a65b39" stroke-width="2"/>
+            </g>
+            <path d="M275 66 L330 35 L385 35" fill="none" stroke="#a65b39" stroke-width="1.5"/>
+            <text x="334" y="26" font-size="11" fill="#5f5b4e" font-family="monospace">ROLLER</text>
+            <path d="M220 145 L315 225 L385 225" fill="none" stroke="#a65b39" stroke-width="1.5"/>
+            <text x="320" y="242" font-size="11" fill="#5f5b4e" font-family="monospace">HUB / AXLE</text>
+            <text x="18" y="280" font-size="10" fill="#8a806e" font-family="monospace">SCHEMATIC · SIMPLIFIED WHEEL DETAIL</text>
+          </svg>
+          <div class="drawing-label">PLATE A <span>— THE WHEEL AND ITS ROLLERS</span></div>
+        </div>
+        <div class="note-copy">
+          <span class="section-no">THE PRINCIPLE</span>
+          <h3>Roll forward.<br>Slip sideways.</h3>
+          <p>A conventional wheel is designed to roll in one main direction. If you push it sideways, the tyre resists that movement and tends to scrub against the floor.</p>
+          <p>An omniwheel changes the situation. Small rollers are fitted around the outside edge of the main wheel. The main wheel still grips and drives in its rolling direction, but the smaller rollers can turn when a sideways force is applied.</p>
+          <div class="margin-note">The important idea: the wheel can transmit force in one direction while allowing much easier movement in another.</div>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <div class="lesson-index">A / 01</div>
+        <div class="lesson-content">
+          <span class="section-no">START WITH ONE WHEEL</span>
+          <h3>One wheel cannot do everything.</h3>
+          <p>Imagine a single omniwheel touching the floor. When its motor turns, the wheel pushes against the floor and the robot can move along the wheel's main rolling direction. The little rollers around its rim are free to rotate in the sideways direction, so they do not block that sideways motion as strongly as a normal tyre would.</p>
+          <p>This is useful, but one wheel alone cannot control the full movement of a robot. A chassis needs several wheels, arranged in a planned pattern, so their individual contributions can work together.</p>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <div class="lesson-index">A / 02</div>
+        <div class="lesson-content">
+          <span class="section-no">PUT FOUR WHEELS TOGETHER</span>
+          <h3>Motion is the sum of the wheels.</h3>
+          <p>On a four-wheel omni-drive robot, each wheel is mounted at a chosen position and orientation. The motor speeds are coordinated by a controller. Each wheel contributes a push in its own direction, and the chassis responds to the combined effect of all four.</p>
+          <p>If the contributions are balanced for straight travel, the robot moves forward. If the controller changes the pattern, the sideways components can add together instead. Other combinations can make the robot rotate, or move diagonally while keeping its front pointed in the same direction.</p>
+          <div class="callout-note"><strong>Think in vectors.</strong> A vector is an arrow that represents both direction and amount. The movement of the robot comes from combining the directional contributions produced by its wheels.</div>
+        </div>
+      </div>
+
+      <div class="motion-cards">
+        <article class="motion-card">
+          <div class="motion-icon"><span>↑</span></div>
+          <span class="section-no">MODE 01</span>
+          <h4>Forward / backward</h4>
+          <p>The wheel commands are coordinated so their combined effect moves the chassis along its forward axis.</p>
+        </article>
+        <article class="motion-card">
+          <div class="motion-icon"><span>↔</span></div>
+          <span class="section-no">MODE 02</span>
+          <h4>Sideways translation</h4>
+          <p>The wheel contributions combine to move the robot left or right without requiring the chassis to turn first.</p>
+        </article>
+        <article class="motion-card">
+          <div class="motion-icon"><span>⤢</span></div>
+          <span class="section-no">MODE 03</span>
+          <h4>Diagonal travel</h4>
+          <p>Forward and sideways movement happen together. The robot follows a diagonal path while maintaining its heading.</p>
+        </article>
+        <article class="motion-card">
+          <div class="motion-icon"><span>⟳</span></div>
+          <span class="section-no">MODE 04</span>
+          <h4>Rotation</h4>
+          <p>Wheel forces create a turning effect around the centre of the chassis. The robot spins instead of translating in a straight line.</p>
+        </article>
+      </div>
+
+      <div class="lesson-block">
+        <div class="lesson-index">A / 03</div>
+        <div class="lesson-content">
+          <span class="section-no">THE CONTROL SYSTEM</span>
+          <h3>From a direction to motor commands.</h3>
+          <p>A driver does not usually tell each wheel to do something independently by guessing. The robot's controller takes a desired movement — for example, forward, sideways and a little rotation — and calculates the motor speeds needed to create it.</p>
+          <p>This process is often called <em>inverse kinematics</em>. In simple terms, it works backwards from the movement you want to the wheel speeds that can produce it. The exact equations depend on the wheel layout, wheel angles, spacing and roller geometry.</p>
+          <div class="formula-panel">
+            <span class="formula-label">THE IDEA, IN THREE STEPS</span>
+            <div class="formula-steps"><span>DESIRED MOTION</span><b>→</b><span>WHEEL SPEEDS</span><b>→</b><span>ROBOT MOVEMENT</span></div>
+            <p>This Explorable's current driving panel is a visual introduction to movement. It is not yet a calibrated, four-motor inverse-kinematics solver.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lesson-block">
+        <div class="lesson-index">A / 04</div>
+        <div class="lesson-content">
+          <span class="section-no">REAL-WORLD ENGINEERING</span>
+          <h3>Why don't all omni-bots move perfectly?</h3>
+          <p>Real robots are affected by more than the ideal geometry on a diagram. Wheel diameter differences, loose rollers, uneven floors, motor variation, battery voltage and friction can all make the robot drift or rotate when it was meant to travel straight.</p>
+          <p>That is why teams test, measure and tune their drive systems. Encoders can measure wheel rotation, a gyroscope can estimate heading changes, and a controller can use feedback to correct errors while the robot moves.</p>
+          <div class="margin-note">A good drive system is not just one that can move in every direction. It is one that can move accurately, repeatedly and reliably.</div>
+        </div>
+      </div>
+
+      <div class="glossary">
+        <div><span class="section-no">POCKET GLOSSARY</span><h3>Useful words.</h3></div>
+        <dl>
+          <div><dt>Omniwheel</dt><dd>A wheel with small rollers around its rim, allowing sideways motion.</dd></div>
+          <div><dt>Chassis</dt><dd>The robot's main frame or body, which holds its components together.</dd></div>
+          <div><dt>Vector</dt><dd>A quantity with both a direction and a magnitude (size).</dd></div>
+          <div><dt>Translation</dt><dd>Movement from one place to another without necessarily changing orientation.</dd></div>
+          <div><dt>Inverse kinematics</dt><dd>A calculation that converts a desired robot movement into wheel or actuator commands.</dd></div>
+          <div><dt>Feedback</dt><dd>Measurements from the robot used to compare actual motion with the motion it was asked to make.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="experiment" id="knowledge-check">
+      <div class="section-head">
+        <div><span class="section-no">03 — YOUR TURN</span><h2>Check your understanding.</h2></div>
+        <p class="section-note">Five questions from the test bench.<br>Take your time.</p>
+      </div>
+      <div class="quiz-progress">
+        <span id="quiz-progress-label">QUESTION 01 / 05</span>
+        <div class="quiz-track"><span id="quiz-progress-bar"></span></div>
+        <span id="quiz-score">0 / 5 CORRECT</span>
+      </div>
+      <div class="question-card">
+        <div class="question-number" id="question-number">Q. 01</div>
+        <div class="question-body">
+          <h3 id="question-text">What lets an omniwheel robot move sideways without rotating its chassis?</h3>
+          <div class="answers" id="answers">
+            <button data-answer="0">A. The robot briefly lifts its wheels.</button>
+            <button data-answer="1">B. Small rollers around each wheel allow sideways motion.</button>
+            <button data-answer="2">C. The wheels change their diameter.</button>
+          </div>
+          <p id="feedback" class="feedback" aria-live="polite">SELECT AN ANSWER TO CHECK YOUR THINKING.</p>
+          <div class="quiz-actions">
+            <button id="next-question" class="reset" disabled>NEXT QUESTION →</button>
+            <button id="restart-quiz" class="text-button">START OVER</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer><span>OMNIDRIVE / LABORATORY 01</span><span>BUILT TO BE EXPLORED, NOT JUST READ.</span><span>END OF FILE — 001</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
